@@ -1,0 +1,62 @@
+{% extends "hub/base.html" %}
+{% block title %}Study Flashcards{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div><h1>🃏 Study Mode</h1><p>Tap the card to flip it. Be honest — it helps you learn!</p></div>
+    <div class="head-actions"><a class="btn-ghost" href="{% url 'hub:flashcards' %}">← Back to deck</a></div>
+</div>
+<div id="stage">
+    <div style="text-align:center;margin-bottom:14px;font-weight:800"><span id="counter"></span></div>
+    <div class="progress-track" style="max-width:640px;margin:0 auto 22px"><div class="progress-fill" id="bar" style="width:0%"></div></div>
+    <div class="study-stage"><div class="flip" id="flip"><div class="front"><small id="subj"></small><span id="q"></span></div><div class="back"><small>ANSWER</small><span id="a"></span></div></div></div>
+    <div class="study-actions">
+        <button class="btn-danger-soft" id="no">✗ Still learning</button>
+        <button class="btn-soft" id="flipBtn">↻ Flip</button>
+        <button class="btn-grad" id="yes">✓ I knew it</button>
+    </div>
+</div>
+<div id="done" class="panel" style="display:none;text-align:center;max-width:560px;margin:30px auto">
+    <h2>🎉 Deck finished!</h2><p id="summary" class="text-muted"></p>
+    <a class="btn-grad" href="{% url 'hub:flashcard_study' %}">Study again</a>
+</div>
+{% endblock %}
+{% block scripts %}
+{{ deck|json_script:"deckData" }}
+<script>
+(function () {
+    var deck = JSON.parse(document.getElementById("deckData").textContent), i = 0, known = 0;
+    var flip = document.getElementById("flip");
+    if (!deck.length) { document.getElementById("stage").innerHTML = '<div class="panel"><p class="text-muted" style="margin:0">No cards to study. <a href="{% url "hub:flashcards" %}">Add some →</a></p></div>'; return; }
+    function show() {
+        if (i >= deck.length) {
+            document.getElementById("stage").style.display = "none";
+            var d = document.getElementById("done"); d.style.display = "block";
+            document.getElementById("summary").textContent = "You knew " + known + " of " + deck.length + " cards.";
+            if (known === deck.length) SSH.confetti(); return;
+        }
+        flip.classList.remove("flipped");
+        var c = deck[i];
+        document.getElementById("q").textContent = c.q; document.getElementById("a").textContent = c.a;
+        document.getElementById("subj").textContent = (c.subject || "QUESTION").toUpperCase();
+        document.getElementById("counter").textContent = "Card " + (i + 1) + " / " + deck.length;
+        document.getElementById("bar").style.width = (i * 100 / deck.length) + "%";
+    }
+    function answer(k) {
+        if (i >= deck.length) return;
+        if (k) known++;
+        SSH.post("{% url 'hub:flashcard_mark' 0 %}".replace("/0/", "/" + deck[i].id + "/"), { known: k });
+        i++; show();
+    }
+    flip.addEventListener("click", function () { flip.classList.toggle("flipped"); });
+    document.getElementById("flipBtn").addEventListener("click", function () { flip.classList.toggle("flipped"); });
+    document.getElementById("yes").addEventListener("click", function () { answer(true); });
+    document.getElementById("no").addEventListener("click", function () { answer(false); });
+    document.addEventListener("keydown", function (e) {
+        if (e.code === "Space") { e.preventDefault(); flip.classList.toggle("flipped"); }
+        if (e.key === "ArrowRight") answer(true);
+        if (e.key === "ArrowLeft") answer(false);
+    });
+    show();
+})();
+</script>
+{% endblock %}
