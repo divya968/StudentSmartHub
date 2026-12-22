@@ -1,7 +1,7 @@
 """Business logic for gamification, charts and statistics (kept out of views)."""
 import math
 from collections import defaultdict
-from datetime import timedelta
+from datetime import datetime, time, timedelta
 from decimal import Decimal
 
 from django.contrib.auth import get_user_model
@@ -244,7 +244,16 @@ def add_study_minutes(user, minutes):
 
     today = timezone.localdate()
     goal, _ = StudyGoal.objects.get_or_create(user=user, goal_date=today)
-    total = FocusSession.objects.filter(user=user, created_at__date=today).aggregate(m=Sum("minutes"))["m"] or 0
+    day_start = timezone.make_aware(
+        datetime.combine(today, time.min),
+        timezone.get_current_timezone(),
+    )
+    next_day = day_start + timedelta(days=1)
+    total = FocusSession.objects.filter(
+        user=user,
+        created_at__gte=day_start,
+        created_at__lt=next_day,
+    ).aggregate(m=Sum("minutes"))["m"] or 0
     prev = max(total - minutes, 0)
     cent = Decimal("0.01")
     focus_before = (Decimal(prev) / 60).quantize(cent)
