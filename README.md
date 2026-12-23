@@ -164,4 +164,4 @@ This project is developed as an academic minor project to demonstrate web applic
 
 ## Future Scope
 
-- Improved PDF
+- Improved PDF text extraction
