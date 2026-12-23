@@ -1,4 +1,3 @@
-<img width="1366" height="820" alt="login" src="https://github.com/user-attachments/assets/b6e110d0-528f-43e1-8b9a-f75a45b47691" />
 # Student Smart Hub
 
 ## Project Overview
