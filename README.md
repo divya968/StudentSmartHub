@@ -5,17 +5,42 @@ Student Smart Hub is a web-based student management and study assistance applica
 
 The main purpose of this project is to help students organize their study activities, manage notes, track daily goals and maintain previous year question papers (PYQs) in one place.
 
+**Live demo:** https://studentsmarthub.onrender.com
+
+## Screenshots
+
+_Screens show demo data._
+
+### Login
+
+<img width="1366" height="820" alt="login" src="https://github.com/user-attachments/assets/b6e110d0-528f-43e1-8b9a-f75a45b47691" />
+
+### Dashboard
+
+<img width="1366" height="820" alt="dashboard" src="https://github.com/user-attachments/assets/b15826c4-8ad2-4d62-be7a-911076b51afa" />
+
+### Study Planner
+
+<img width="1366" height="820" alt="planner" src="https://github.com/user-attachments/assets/879adf11-7a69-41d7-99bc-789d860b00a5" />
+
+### Notes Manager
+
+<img width="1366" height="820" alt="notes" src="https://github.com/user-attachments/assets/7cc6bfb2-0f92-4095-b471-5b6571c813a6" />
+
+### PYQ Management
+
+<img width="1366" height="820" alt="pyq" src="https://github.com/user-attachments/assets/dbedfdb8-308a-4b3b-a227-048c220ae067" />
+
 ## Features
 
 1. **User Authentication**
    - Student Registration
    - Login and Logout
-<img width="1366" height="820" alt="login" src="https://github.com/user-attachments/assets/b6e110d0-528f-43e1-8b9a-f75a45b47691" />
+
 2. **Student Dashboard**
    - Personalized Dashboard
    - Study Statistics
    - Progress Overview
-<img width="1366" height="820" alt="dashboard" src="https://github.com/user-attachments/assets/b15826c4-8ad2-4d62-be7a-911076b51afa" />
 
 3. **Profile Management**
    - View Profile
@@ -26,13 +51,11 @@ The main purpose of this project is to help students organize their study activi
    - Search Notes
    - Mark Important Notes
    - Upload Attachments
-<img width="1366" height="820" alt="notes" src="https://github.com/user-attachments/assets/7cc6bfb2-0f92-4095-b471-5b6571c813a6" />
 
 5. **Study Planner**
    - Create and Manage Study Tasks
    - Set Task Priority
    - Track Task Completion
-<img width="1366" height="820" alt="planner" src="https://github.com/user-attachments/assets/879adf11-7a69-41d7-99bc-789d860b00a5" />
 
 6. **Study Goals**
    - Set Daily Study Hour Targets
@@ -49,7 +72,6 @@ The main purpose of this project is to help students organize their study activi
    - Search and Filter Questions
    - Identify Repeated Questions
    - PYQ Analytics
-<img width="1366" height="820" alt="pyq" src="https://github.com/user-attachments/assets/dbedfdb8-308a-4b3b-a227-048c220ae067" />
 
 9. **PDF Upload and Extraction**
    - Upload Previous Year Question Papers
